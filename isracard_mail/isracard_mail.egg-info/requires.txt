@@ -1,0 +1,7 @@
+playwright
+beautifulsoup4
+lxml
+python-dotenv
+pdfplumber
+pandas
+python-dateutil
