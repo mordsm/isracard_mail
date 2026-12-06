@@ -1,0 +1,1 @@
+0: name='' url=https://service.isracard.co.il/isracard/isracardStatement

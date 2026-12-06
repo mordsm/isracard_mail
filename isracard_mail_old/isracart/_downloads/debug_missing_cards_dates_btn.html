@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang="HE"><head>	
+	<meta http-equiv="content-Type" content="text/html; charset=UTF-8">
+	<title>לצפייה בהודעת החיוב החודשית</title>
+	<script type="text/javascript" async="" src="https://www.googletagmanager.com/gtag/js?id=G-CDQW2KD546&amp;cx=c&amp;_slc=1"></script><script async="" src="//www.google-analytics.com/analytics.js"></script><script async="" src="https://www.googletagmanager.com/gtm.js?id=GTM-PPQKZH"></script><script language="Javascript" src="/templates/js/ClientFunctionsUTF.js" charset="UTF-8"></script>
+	<script language="Javascript" charset="UTF-8">	
+		function performExit(){
+			goToUrl('/isracard/isracardStatement?reqName=performExitI');
+		}
+		
+		function alertSessionTime() {
+	 		getTimeOutAlertScreen("/I_sessionAlert.jsp", 300, 120);
+ 		}
+ 		var oTimeOut = window.setTimeout("alertSessionTime()",720000);
+		
+		function performOnLoad() {
+			if (typeof initEloqua === 'function') {
+				initEloqua('', '');
+				/* if (typeof getUserGuid === 'function') {
+					//setTimeout("getUserGuid()", 2000);
+					getUserGuid();
+				} */
+			}
+		}
+		
+		function sendGA(action) {
+			var transaction = document.getElementById("transactionId").value;
+			if (transaction  == 'DisplayMiniSiteStatement') {
+				transaction = 'ChooseStatement';
+			} else if (transaction  == 'logonMiniSite') {
+				transaction = 'Login';
+			} else {
+				return;
+			}
+			ga('send', 'event', transaction, 'ExternalClick', action);
+ 		}
+		
+		
+	</script>
+	<link rel="stylesheet" type="text/css" href="/templates/isracardStatement/IMS_Style.css">
+	<!--[if lte IE 7]>
+		<link href="/templates/isracardStatement/IMS_Style_for_IE7.css" rel="stylesheet" type="text/css">
+    <![endif]-->
+    
+	<meta http-equiv="Pragma" content="no-cache">
+	<meta http-equiv="Cache-Control" content="no-cache, no-store, private">
+		
+	<script language="Javascript" src="/templates/js/ClientFunctionsUTF.js" charset="UTF-8"></script>
+	<script language="Javascript" src="/templates/js/Eloqua.js" charset="UTF-8"></script>
+	<script language="Javascript" src="/templates/js/jquery/jquery.js"></script>
+	<style type="text/css">
+		.logoIn {
+			margin-top: 70px;
+		}
+		
+		#container #leftContentIn {
+			float: left;
+			margin-top: 25px;
+			margin-left: 30px;
+			width: 400px;
+			border:none;
+		}
+
+
+		#container #rightContentIn {
+			float: right;
+			width: 480px;
+			margin-top: 15px;
+			margin-left: 40px;
+		}		
+
+		#rightContentIn #nav {
+			font-family: Verdana, Geneva, sans-serif;
+			height: 20px;
+			padding-right:140px;
+			direction:rtl;
+		}
+		
+		#leftContentIn a,img {
+			text-decoration: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			border-left-style: none;
+			outline:none;
+		}
+		
+		#entryForm a{
+			border: none;
+			border-top-style: none;
+			border-right-style: none;
+			border-bottom-style: none;
+			border-left-style: none;
+			outline:none;
+		}
+	</style>
+	<script type="text/javascript" language="text/javascript" charset="UTF-8">		
+    	var SERVER_DOMAIN =  window.location.protocol + "//" + window.location.host;
+ 		var submitPerformed = 0;
+	 	document.cookie = "application=isracard";
+	 	theCookie = document.cookie;
+	 	if(theCookie.indexOf("isracard") == -1){
+	 		alert("please activate your cookie in the browser!");
+	 	}
+	 	
+	 	function getCode(){
+		    if(getQueryParameter("code")){
+				document.getElementById("idNumber").value = getQueryParameter("code");	
+			}
+		}	 	
+	    function validateID(idNumber){
+			var valid = true;
+			if(trim(idNumber) == ""){
+				alert ("נא להקליד את מספר תעודת הזהות בשדה מספר ת.ז.");
+				valid = false;
+			}else if(checkOnlyNum(trim(idNumber)) == 0){
+				alert ("נא להקליד רק ספרות בשדה מספר ת.ז.");
+				valid = false;		    
+    		}
+    		return valid;
+		}
+	    
+	    function checkEloqua(){
+			if (typeof initEloqua === 'function') {
+				var id = trim(document.getElementById("idNumber").value);
+				//initEloqua("","","212","1",id);
+				getEsbGuid("212","1",id);
+				pushEloqua('Isracard Mini Site Logon');
+			}
+		}
+
+	    function submitForm(){
+	    	document.getElementById("message").innerText = "";
+			if (submitPerformed == 0) {
+		     	var id = trim(document.getElementById("idNumber").value);
+		        /* 	var card   = trim(document.getElementById("cardNumber").value); */
+		     	var valid = true;
+		     	if(!validateID(id)){
+		     		valid = false;
+		     	} /* else if(card=="" || card.length != 6){
+		      		alert("נא להכניס 6 ספרות אחרונות של מספר הכרטיס.");
+		      		valid = false;
+		    	} else if(checkOnlyNum(card)==0){
+		      		alert("נא להכניס רק ספרות בשדה מספר כרטיס.");
+		      		valid = false;
+		    	} */
+		    	if (valid){    	
+		    		if(document.getElementById("customerCode").value == ""){
+						document.getElementById("customerCode").value = getQueryParameter("customerCode");
+					}		
+					submitPerformed = 1;
+					showHourGlass();
+					document.getElementById('previousTxName').value='logonMiniSite';
+		    		document.getElementById("reqName").value = "MiniSiteLogon";
+		    		document.getElementById("transactionId").value = document.getElementById("reqName").value;
+		    		checkEloqua();
+		    		document.getElementById("iform").submit();
+		    	}
+		  	} else {
+		  		document.getElementById("continue").disabled = "disabled";
+				alert("בקשתך נשלחה כבר, נא המתן למענה.");
+	  		}
+		}
+	</script>
+	
+	<!-- Google Tag Manager -->
+	<script>
+		(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+		new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+		j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+		'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+		})(window,document,'script','dataLayer','GTM-PPQKZH');
+	</script>
+	<!-- End Google Tag Manager -->
+	
+</head>
+	
+<body onload="JavaScript:performOnLoad();">
+	<!-- Google Tag Manager (noscript) -->
+	<noscript>
+		<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PPQKZH"
+			height="0" width="0" style="display:none;visibility:hidden">
+		</iframe>
+	</noscript>
+	<!-- End Google Tag Manager (noscript) -->
+
+    <form id="iform" name="iform" action="/isracard/isracardStatement" method="post">
+    	  		
+
+
+<input type="hidden" id="siteName" name="siteName" value="IMS" style="">
+<input type="hidden" id="reqName" name="reqName" value="action" style=""> 
+<input type="hidden" id="direction" name="direction" value="1" style=""> 
+<input type="hidden" id="previousTxName" name="previousTxName" value="logonMiniSite" style="">  
+<input type="hidden" id="help_screen" name="help_screen" value="" style=""> 
+<input type="hidden" id="stage" name="stage" value="0" style=""> 
+<input type="hidden" id="step" name="step" value="0" style="">  
+<input type="hidden" id="fontSizeLevel" name="fontSizeLevel" value="0" style="">
+<input type="hidden" id="transactionId" name="transactionId" value="logonMiniSite" style="">
+<input type="hidden" id="csrfToken" name="csrfToken" value="KQvnIsmYMErv4YmYSepGVXmJlejRbTqyHNwDWedHj0g=" style="">  	
+		
+		<main id="wrapper">
+	    	<div id="container">
+				<div id="rightContentIn">
+					<div id="header" role="heading" aria-level="1" aria-label="ישראכרט online" tabindex="0">
+						<img src="/images/miniSite/isracard/Isracard_logo_statement.jpg" class="logoIn" width="388" height="49" alt="ישראכרט online">
+					</div>
+					<div id="nav">
+						<ul class="navigationBar">							
+							<li class="navigationBarLast">            	
+								<a href="https://www1.isracard.co.il/security-terms" target="_blank" onmousedown="javascript:sendGA('SecurityInformation');" title="אבטחת מידע" class="navigationBar">אבטחת מידע</a>
+							</li>
+							<li class="navigationBar">
+								<a href="https://digital.isracard.co.il/personalarea/updatepersonaldetails" target="_blank" onmousedown="javascript:sendGA('ContactUs');" title="צור קשר" class="navigationBar">צור קשר</a>						
+							</li>
+														
+							<li class="navigationBar">
+								<a href="javascript:performExit();" onmousedown="javascript:sendGA('Exit');" title="יציאה" class="navigationBar">יציאה</a>						
+							</li>
+						</ul>                                	
+					</div>					
+	    			
+			<script>
+				(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+				(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+				m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+				})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+				
+				ga('create', 'UA-62795491-1', 'auto');
+				ga('send', 'pageview');
+				
+				document.getElementById("transactionId").value = 'logonMiniSite';
+			</script>
+
+			<input type="hidden" id="customerCode" name="customerCode" value="MTI1MTIyMDAwMDE5MTIyMDI=" style="">
+			<div id="entryForm">
+				<h2 class="h-header">לצפייה בהודעת החיוב החודשית:</h2>
+				<div role="alert" id="message">אינך רשום לשרות הודעת חיוב בדואר אלקטרוני.</div>
+				<label for="idNumber"> מס' תעודת זהות / דרכון: </label>
+				<div id="userID">	
+					<input type="text" pattern="[0-9]*" id="idNumber" name="idNumber" maxlength="9" autocomplete="off" title="תעודת זהות" value="" style="">	
+				</div>
+				
+				<a href="javascript:submitForm();" tabindex="0" aria-label="כניסה" role="button">
+					<img src="/images/miniSite/isracard/entry.jpg" class="submitBtn" alt="כניסה">
+				</a>
+			</div>
+			
+			
+			<script type="text/javascript" language="text/javascript" charset="UTF-8">		 		
+			 	getCode();
+				
+			 	document.getElementById("entryForm").addEventListener("keydown", function(event) {
+			 		var keycode = (event.keyCode ? event.keyCode : (event.which ? event.which : event.charCode));
+				    if (keycode === 13) {
+				    	event.preventDefault();
+				    	submitForm();
+						return false;
+					} else {
+					   	return true;
+					}
+				});
+			 	document.getElementById("idNumber").focus();
+			</script>
+			 	 
+	 		
+				<script>
+				if (document.getElementById('previousTxName').value == 'logonMiniSite') {
+					ga('send', 'event', 'Login', 'LoginFailure', 'סיבת הכשלון: '+document.getElementById("message").innerHTML);
+				}
+				</script>
+	 		
+		
+	    		</div>
+				<div id="leftContentIn">
+		    		<a href="https://digital.isracard.co.il/support/" aria-label="למידע נוסף וביצוע פעולות באתר ישראכרט">
+	            	<img src="/images/miniSite/isracard/mail-staitment_03.png" class="leftcontentImg" alt="למידע נוסף וביצוע פעולות באתר ישראכרט">
+		            </a>	            	
+	            </div>
+			</div>
+		</main>
+    </form>    
+
+</body></html>

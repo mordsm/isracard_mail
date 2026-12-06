@@ -1,7 +1,0 @@
-README.md
-pyproject.toml
-isracard_mail.egg-info/PKG-INFO
-isracard_mail.egg-info/SOURCES.txt
-isracard_mail.egg-info/dependency_links.txt
-isracard_mail.egg-info/requires.txt
-isracard_mail.egg-info/top_level.txt
